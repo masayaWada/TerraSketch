@@ -52,7 +52,8 @@ def parse_infracost(file_path: str | Path) -> dict[str, CostInfo]:
         data = json.load(f)
 
     if not isinstance(data, dict):
-        raise ValueError("無効なinfracostファイル: JSONルートがオブジェクトではありません。")
+        # 引数の型ではなくファイルの中身の誤りなので ValueError(呼び出し側が ValueError を捕まえる)
+        raise ValueError("無効なinfracostファイル: JSONルートがオブジェクトではありません。")  # noqa: TRY004
 
     cost_map: dict[str, CostInfo] = {}
     projects = data.get("projects", [])

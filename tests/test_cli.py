@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from unittest.mock import patch
 
 import pytest
 
-from terrasketch.main import generate, diff_generate, _setup_logging, main
+from terrasketch.main import _setup_logging, diff_generate, generate, main
 
 
 @pytest.fixture
@@ -287,7 +286,6 @@ def test_diff_generate(tmp_path):
 
 def test_setup_logging_verbose():
     """verbose=TrueがbasicConfigを呼び出すことを確認。"""
-    import logging
 
     # basicConfigはルートロガーにハンドラを追加するが、既にハンドラがあると無視される
     # テスト環境ではpytestが既にロガーをセットアップしているため、
@@ -354,6 +352,5 @@ def test_main_generate_with_invalid_state(tmp_path):
     with patch(
         "sys.argv",
         ["terrasketch", "generate", "--state", str(bad_file), "--output", str(output_dir)],
-    ):
-        with pytest.raises(SystemExit):
-            main()
+    ), pytest.raises(SystemExit):
+        main()

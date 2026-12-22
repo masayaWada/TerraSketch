@@ -7,14 +7,10 @@ OpenTofu state形式の自動検出、パース、バリデーション、
 from __future__ import annotations
 
 import json
-import tempfile
 from pathlib import Path
 
-import pytest
-
-from terrasketch.parser.state_parser import Resource, detect_runtime, parse_state
-from terrasketch.parser.validator import validate_state_file, validate_plan_file
-
+from terrasketch.parser.state_parser import detect_runtime, parse_state
+from terrasketch.parser.validator import validate_plan_file, validate_state_file
 
 # === サンプルデータ ===
 

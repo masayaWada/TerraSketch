@@ -10,7 +10,6 @@ import pytest
 from terrasketch.diff.comparator import DiffStatus
 from terrasketch.parser.plan_parser import parse_plan
 
-
 # --- サンプルplanファイルの解析テスト ---
 
 
@@ -19,27 +18,27 @@ class TestParsePlanSample:
 
     def test_parse_sample_plan(self) -> None:
         """サンプルplanファイルが正しく解析される。"""
-        resources, diff_status, changed_attrs = parse_plan("samples/sample_plan.json")
+        resources, _diff_status, _changed_attrs = parse_plan("samples/sample_plan.json")
         assert len(resources) >= 4  # VPC, Subnet, 新EC2, SG + 削除EC2
 
     def test_create_action_detected(self) -> None:
         """create アクションが ADDED として検出される。"""
-        resources, diff_status, _ = parse_plan("samples/sample_plan.json")
+        _resources, diff_status, _ = parse_plan("samples/sample_plan.json")
         assert diff_status.get("aws_instance.web_new") == DiffStatus.ADDED
 
     def test_delete_action_detected(self) -> None:
         """delete アクションが REMOVED として検出される。"""
-        resources, diff_status, _ = parse_plan("samples/sample_plan.json")
+        _resources, diff_status, _ = parse_plan("samples/sample_plan.json")
         assert diff_status.get("aws_instance.old_web") == DiffStatus.REMOVED
 
     def test_update_action_detected(self) -> None:
         """update アクションが MODIFIED として検出される。"""
-        resources, diff_status, _ = parse_plan("samples/sample_plan.json")
+        _resources, diff_status, _ = parse_plan("samples/sample_plan.json")
         assert diff_status.get("aws_security_group.web") == DiffStatus.MODIFIED
 
     def test_noop_action_detected(self) -> None:
         """no-op アクションが UNCHANGED として検出される。"""
-        resources, diff_status, _ = parse_plan("samples/sample_plan.json")
+        _resources, diff_status, _ = parse_plan("samples/sample_plan.json")
         assert diff_status.get("aws_vpc.main") == DiffStatus.UNCHANGED
 
     def test_changed_attrs_for_modified(self) -> None:
@@ -132,7 +131,7 @@ class TestParsePlanEdgeCases:
         }
         plan_file = tmp_path / "module_plan.json"
         plan_file.write_text(json.dumps(plan_data))
-        resources, diff_status, _ = parse_plan(plan_file)
+        resources, _diff_status, _ = parse_plan(plan_file)
         assert len(resources) == 1
         assert resources[0].module_path == "module.vpc"
 

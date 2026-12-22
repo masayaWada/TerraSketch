@@ -14,7 +14,6 @@ import networkx as nx
 
 from terrasketch.parser.state_parser import Resource
 
-
 # リソースタイプごとの色マッピング
 _COLOR_MAP: dict[str, tuple[str, str]] = {
     # (fill, stroke)

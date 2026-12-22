@@ -14,7 +14,6 @@ from typing import Any
 from terrasketch.diff.comparator import DiffStatus
 from terrasketch.parser.state_parser import Resource
 
-
 # plan JSONのaction → DiffStatus の変換マップ
 _ACTION_MAP: dict[str, DiffStatus] = {
     "create": DiffStatus.ADDED,

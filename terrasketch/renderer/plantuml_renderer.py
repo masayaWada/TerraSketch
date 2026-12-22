@@ -8,11 +8,9 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import ClassVar
 
 import networkx as nx
-
-from terrasketch.parser.state_parser import Resource
-
 
 # リソースタイプごとのPlantUMLステレオタイプとアイコン
 _STEREOTYPE_MAP: dict[str, str] = {
@@ -119,7 +117,7 @@ class PlantUMLRenderer:
     """TerraformリソースグラフをPlantUMLコンポーネント図としてレンダリングする。"""
 
     # diffモード用の色マッピング
-    _DIFF_COLORS = {
+    _DIFF_COLORS: ClassVar[dict] = {
         "added": "#C8E6C9",
         "removed": "#FFCDD2",
         "modified": "#FFF9C4",

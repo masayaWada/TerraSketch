@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import json
 import os
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 import pytest
 
@@ -17,9 +16,8 @@ def test_tfc_client_requires_token():
         # TFC_TOKENがない場合
         env = os.environ.copy()
         env.pop("TFC_TOKEN", None)
-        with patch.dict(os.environ, env, clear=True):
-            with pytest.raises(ValueError, match="APIトークンが未指定"):
-                TFCClient(token=None)
+        with patch.dict(os.environ, env, clear=True), pytest.raises(ValueError, match="APIトークンが未指定"):
+            TFCClient(token=None)
 
 
 def test_tfc_client_uses_env_token():

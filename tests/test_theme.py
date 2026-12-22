@@ -3,21 +3,17 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
-
-import pytest
 
 from terrasketch.config.theme import (
     Theme,
     ThemeColors,
-    ResourceStyle,
+    _parse_theme_config,
+    _parse_toml,
+    _parse_yaml,
     get_builtin_theme_names,
     get_current_theme,
     load_theme,
     set_theme,
-    _parse_yaml,
-    _parse_toml,
-    _parse_theme_config,
 )
 
 

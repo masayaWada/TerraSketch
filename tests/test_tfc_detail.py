@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 from urllib.error import HTTPError, URLError
@@ -26,18 +25,22 @@ def test_request_http_error():
         fp=MagicMock(read=MagicMock(return_value=b"not found")),
     )
 
-    with patch("terrasketch.remote.tfc_client.urlopen", side_effect=mock_error):
-        with pytest.raises(RuntimeError, match="TFC APIエラー"):
-            client._request("/test")
+    with (
+        patch("terrasketch.remote.tfc_client.urlopen", side_effect=mock_error),
+        pytest.raises(RuntimeError, match="TFC APIエラー"),
+    ):
+        client._request("/test")
 
 
 def test_request_url_error():
     """URLErrorが適切にRuntimeErrorに変換されることを確認。"""
     client = TFCClient(token="test")
 
-    with patch("terrasketch.remote.tfc_client.urlopen", side_effect=URLError("connection refused")):
-        with pytest.raises(RuntimeError, match="TFC API接続エラー"):
-            client._request("/test")
+    with (
+        patch("terrasketch.remote.tfc_client.urlopen", side_effect=URLError("connection refused")),
+        pytest.raises(RuntimeError, match="TFC API接続エラー"),
+    ):
+        client._request("/test")
 
 
 def test_request_success():
@@ -70,15 +73,17 @@ def test_download_state():
     mock_resp.__enter__ = MagicMock(return_value=mock_resp)
     mock_resp.__exit__ = MagicMock(return_value=False)
 
-    with patch.object(client, "get_current_state_version", return_value=mock_sv):
-        with patch("terrasketch.remote.tfc_client.urlopen", return_value=mock_resp):
-            path = client.download_state("ws-123")
-            try:
-                assert Path(path).exists()
-                content = Path(path).read_bytes()
-                assert b"root_module" in content
-            finally:
-                os.unlink(path)
+    with (
+        patch.object(client, "get_current_state_version", return_value=mock_sv),
+        patch("terrasketch.remote.tfc_client.urlopen", return_value=mock_resp),
+    ):
+        path = client.download_state("ws-123")
+        try:
+            assert Path(path).exists()
+            content = Path(path).read_bytes()
+            assert b"root_module" in content
+        finally:
+            os.unlink(path)
 
 
 def test_fetch_and_generate_full(tmp_path):

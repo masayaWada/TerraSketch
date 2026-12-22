@@ -11,7 +11,6 @@ from terrasketch.renderer.mermaid_renderer import MermaidRenderer
 from terrasketch.renderer.plantuml_renderer import PlantUMLRenderer
 from terrasketch.renderer.svg_renderer import SvgRenderer
 
-
 SAMPLE_STATE = Path(__file__).parent.parent / "samples" / "sample_state.json"
 
 

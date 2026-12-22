@@ -1,3 +1,3 @@
-from terrasketch.parser.state_parser import parse_state, Resource
+from terrasketch.parser.state_parser import Resource, parse_state
 
-__all__ = ["parse_state", "Resource"]
+__all__ = ["Resource", "parse_state"]

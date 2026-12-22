@@ -10,12 +10,9 @@ import json
 import tempfile
 from pathlib import Path
 
-import networkx as nx
-
 from terrasketch.graph.builder import build_graph
 from terrasketch.layout.engine import calculate_layout
 from terrasketch.mapping.resource_map import (
-    DrawioStyle,
     get_drawio_style,
     get_provider_from_type,
 )
@@ -25,7 +22,6 @@ from terrasketch.renderer.mermaid_renderer import MermaidRenderer
 from terrasketch.renderer.plantuml_renderer import PlantUMLRenderer
 from terrasketch.renderer.svg_renderer import SvgRenderer
 
-
 # --- ヘルパー ---
 
 def _make_resource(rtype: str, name: str, attrs: dict | None = None) -> Resource:
@@ -34,7 +30,7 @@ def _make_resource(rtype: str, name: str, attrs: dict | None = None) -> Resource
         id=f"{rtype}-{name}-id",
         type=rtype,
         name=name,
-        provider=f"provider[\"registry.terraform.io/hashicorp/google\"]",
+        provider="provider[\"registry.terraform.io/hashicorp/google\"]",
         attributes=attrs or {},
     )
 
@@ -44,25 +40,25 @@ def _gcp_resources() -> list[Resource]:
     network = _make_resource("google_compute_network", "main_vpc", {"name": "main-vpc"})
     subnet_a = _make_resource("google_compute_subnetwork", "subnet_a", {
         "name": "subnet-a",
-        "network": f"google_compute_network-main_vpc-id",
+        "network": "google_compute_network-main_vpc-id",
     })
     instance = _make_resource("google_compute_instance", "web_server", {
         "name": "web-server",
-        "subnetwork": f"google_compute_subnetwork-subnet_a-id",
+        "subnetwork": "google_compute_subnetwork-subnet_a-id",
     })
     firewall = _make_resource("google_compute_firewall", "allow_http", {
         "name": "allow-http",
-        "network": f"google_compute_network-main_vpc-id",
+        "network": "google_compute_network-main_vpc-id",
     })
     bucket = _make_resource("google_storage_bucket", "assets", {"name": "assets-bucket"})
     sql = _make_resource("google_sql_database_instance", "db", {
         "name": "mydb",
-        "private_network": f"google_compute_network-main_vpc-id",
+        "private_network": "google_compute_network-main_vpc-id",
     })
     gke = _make_resource("google_container_cluster", "cluster", {
         "name": "my-cluster",
-        "network": f"google_compute_network-main_vpc-id",
-        "subnetwork": f"google_compute_subnetwork-subnet_a-id",
+        "network": "google_compute_network-main_vpc-id",
+        "subnetwork": "google_compute_subnetwork-subnet_a-id",
     })
     return [network, subnet_a, instance, firewall, bucket, sql, gke]
 

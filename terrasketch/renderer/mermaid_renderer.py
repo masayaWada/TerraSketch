@@ -13,7 +13,6 @@ import networkx as nx
 
 from terrasketch.parser.state_parser import Resource
 
-
 # リソースタイプごとのMermaidノード形状
 _SHAPE_MAP: dict[str, tuple[str, str]] = {
     "aws_vpc": ("[[", "]]"),           # サブルーチン（二重括弧）

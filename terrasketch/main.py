@@ -37,9 +37,9 @@ from terrasketch.graph.summary import generate_summary
 from terrasketch.layout.engine import calculate_layout
 from terrasketch.parser.state_parser import parse_state
 from terrasketch.renderer.drawio_renderer import DrawioRenderer
+from terrasketch.renderer.html_renderer import HtmlRenderer
 from terrasketch.renderer.mermaid_renderer import MermaidRenderer
 from terrasketch.renderer.plantuml_renderer import PlantUMLRenderer
-from terrasketch.renderer.html_renderer import HtmlRenderer
 from terrasketch.renderer.svg_renderer import SvgRenderer
 
 

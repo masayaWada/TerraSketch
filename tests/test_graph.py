@@ -1,8 +1,7 @@
 """グラフビルダーのテスト。"""
 
-import pytest
 
-from terrasketch.graph.builder import build_graph, _get_nested
+from terrasketch.graph.builder import _get_nested, build_graph
 from terrasketch.graph.security import annotate_security_rules
 from terrasketch.graph.summary import generate_summary
 from terrasketch.parser.state_parser import Resource

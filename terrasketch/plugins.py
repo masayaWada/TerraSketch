@@ -44,7 +44,7 @@ def _discover_group(group: str, registry: dict[str, Any]) -> None:
                 plugin = ep.load()
                 registry[ep.name] = plugin
                 logger.info("プラグインをロード: [%s] %s", group, ep.name)
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
                 logger.warning("プラグインのロードに失敗: [%s] %s — %s", group, ep.name, e)
 
     except ImportError:

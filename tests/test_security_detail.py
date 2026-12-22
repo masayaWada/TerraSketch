@@ -5,10 +5,10 @@ from __future__ import annotations
 import networkx as nx
 
 from terrasketch.graph.security import (
-    annotate_security_rules,
-    get_rules_table,
     _short_summary,
     _summarize_rules,
+    annotate_security_rules,
+    get_rules_table,
 )
 from terrasketch.parser.state_parser import Resource
 

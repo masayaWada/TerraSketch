@@ -6,7 +6,6 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import networkx as nx
-import pytest
 
 from terrasketch.graph.grouping import (
     build_tag_group_map,
@@ -14,7 +13,6 @@ from terrasketch.graph.grouping import (
     parse_group_by,
 )
 from terrasketch.parser.state_parser import Resource
-
 
 # --- parse_group_by テスト ---
 

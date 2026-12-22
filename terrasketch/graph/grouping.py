@@ -8,7 +8,6 @@ from __future__ import annotations
 
 from terrasketch.parser.state_parser import Resource
 
-
 _UNTAGGED_GROUP = "(untagged)"
 
 

@@ -3,15 +3,15 @@
 from __future__ import annotations
 
 from terrasketch.plugins import (
-    discover_plugins,
-    get_renderer,
-    get_mapping,
-    get_renderer_plugins,
-    get_mapping_plugins,
-    register_renderer,
-    register_mapping,
-    _renderer_plugins,
     _mapping_plugins,
+    _renderer_plugins,
+    discover_plugins,
+    get_mapping,
+    get_mapping_plugins,
+    get_renderer,
+    get_renderer_plugins,
+    register_mapping,
+    register_renderer,
 )
 
 

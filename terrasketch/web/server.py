@@ -8,11 +8,10 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import tempfile
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 
 logger = logging.getLogger("terrasketch")
 
@@ -149,9 +148,7 @@ class TerraSketchHandler(BaseHTTPRequestHandler):
                     "filename": result.name,
                     "format": output_format,
                 }
-                if output_format == "mermaid":
-                    response["content"] = content
-                elif output_format == "svg":
+                if output_format == "mermaid" or output_format == "svg":
                     response["content"] = content
 
                 # ダウンロード用に一時ディレクトリ外にコピー
@@ -164,7 +161,7 @@ class TerraSketchHandler(BaseHTTPRequestHandler):
                 response["download_url"] = "/download"
                 self._send_json(200, response)
 
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
             logger.error("生成エラー: %s", e)
             self._send_json(500, {"error": str(e)})
 

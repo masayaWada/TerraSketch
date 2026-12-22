@@ -109,11 +109,10 @@ class TFCClient:
             state_json = resp.read()
 
         # 一時ファイルに保存
-        tmp = tempfile.NamedTemporaryFile(
+        with tempfile.NamedTemporaryFile(
             suffix=".json", prefix="tfc_state_", delete=False
-        )
-        tmp.write(state_json)
-        tmp.close()
+        ) as tmp:
+            tmp.write(state_json)
 
         logger.info("State JSONを保存: %s (%d bytes)", tmp.name, len(state_json))
         return tmp.name

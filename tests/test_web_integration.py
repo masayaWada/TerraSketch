@@ -4,13 +4,11 @@ from __future__ import annotations
 
 import json
 import threading
-import time
 from http.client import HTTPConnection
-from pathlib import Path
 
 import pytest
 
-from terrasketch.web.server import TerraSketchHandler, _parse_multipart, _read_template
+from terrasketch.web.server import TerraSketchHandler, _read_template
 
 
 @pytest.fixture
@@ -59,14 +57,13 @@ def test_post_generate_no_content_type(server):
 
 def test_post_generate_no_file(server):
     """ファイルなしmultipartで400が返ることを確認。"""
-    boundary = "----TestBoundary123"
     body = (
-        f"------TestBoundary123\r\n"
-        f'Content-Disposition: form-data; name="provider"\r\n'
-        f"\r\n"
-        f"aws\r\n"
-        f"------TestBoundary123--\r\n"
-    ).encode("utf-8")
+        b"------TestBoundary123\r\n"
+        b'Content-Disposition: form-data; name="provider"\r\n'
+        b"\r\n"
+        b"aws\r\n"
+        b"------TestBoundary123--\r\n"
+    )
 
     conn = HTTPConnection("127.0.0.1", server)
     conn.request(
@@ -74,7 +71,7 @@ def test_post_generate_no_file(server):
         "/generate",
         body=body,
         headers={
-            "Content-Type": f"multipart/form-data; boundary=----TestBoundary123",
+            "Content-Type": "multipart/form-data; boundary=----TestBoundary123",
             "Content-Length": str(len(body)),
         },
     )
@@ -102,7 +99,6 @@ def test_post_generate_success(server):
         }
     })
 
-    boundary = "----TestBoundary456"
     body = (
         f"------TestBoundary456\r\n"
         f'Content-Disposition: form-data; name="provider"\r\n'
@@ -118,7 +114,7 @@ def test_post_generate_success(server):
         f"\r\n"
         f"{state_json}\r\n"
         f"------TestBoundary456--\r\n"
-    ).encode("utf-8")
+    ).encode()
 
     conn = HTTPConnection("127.0.0.1", server)
     conn.request(
@@ -126,7 +122,7 @@ def test_post_generate_success(server):
         "/generate",
         body=body,
         headers={
-            "Content-Type": f"multipart/form-data; boundary=----TestBoundary456",
+            "Content-Type": "multipart/form-data; boundary=----TestBoundary456",
             "Content-Length": str(len(body)),
         },
     )
