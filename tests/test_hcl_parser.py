@@ -6,7 +6,6 @@ import pytest
 
 from terrasketch.parser.hcl_parser import parse_hcl, parse_hcl_directory
 
-
 SAMPLE_HCL = Path(__file__).parent.parent / "samples" / "sample.tf"
 SAMPLES_DIR = Path(__file__).parent.parent / "samples"
 

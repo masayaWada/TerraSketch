@@ -1,7 +1,6 @@
 """リソースマッピングのテスト。"""
 
 from terrasketch.mapping.resource_map import (
-    DrawioStyle,
     get_drawio_style,
     get_provider_from_type,
 )

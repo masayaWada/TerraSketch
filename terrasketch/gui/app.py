@@ -17,16 +17,6 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, scrolledtext, ttk
 
-from terrasketch.graph.builder import build_graph
-from terrasketch.graph.security import annotate_security_rules
-from terrasketch.graph.summary import generate_summary
-from terrasketch.layout.engine import calculate_layout
-from terrasketch.parser.state_parser import parse_state
-from terrasketch.renderer.drawio_renderer import DrawioRenderer
-from terrasketch.renderer.mermaid_renderer import MermaidRenderer
-from terrasketch.renderer.plantuml_renderer import PlantUMLRenderer
-from terrasketch.renderer.svg_renderer import SvgRenderer
-
 logger = logging.getLogger("terrasketch")
 
 
@@ -564,7 +554,7 @@ class TerraSketchApp:
                 theme=self._get_theme_value(),
             )
             self._log_message(f"[SUCCESS] 構成図を保存しました: {result}")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
             self._log_message(f"[ERROR] {e}")
         finally:
             self.root.after(0, lambda: self._gen_btn.configure(state=tk.NORMAL))
@@ -606,7 +596,7 @@ class TerraSketchApp:
                 output_format=self._format.get(),
             )
             self._log_message(f"[SUCCESS] Diff構成図を保存しました: {result}")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
             self._log_message(f"[ERROR] {e}")
         finally:
             self.root.after(0, lambda: self._diff_btn.configure(state=tk.NORMAL))
@@ -630,8 +620,8 @@ class TerraSketchApp:
             self._log_message("[ERROR] 出力ディレクトリを選択してください。")
             return
 
-        from terrasketch.watch.watcher import FileWatcher
         from terrasketch.main import generate
+        from terrasketch.watch.watcher import FileWatcher
 
         state_path = input_path if self._input_type.get() == "state" else None
         hcl_path = input_path if self._input_type.get() == "hcl" else None
@@ -655,7 +645,7 @@ class TerraSketchApp:
                     theme=self._get_theme_value(),
                 )
                 self._log_message(f"[WATCH] 再生成完了: {result}")
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
                 self._log_message(f"[WATCH ERROR] {e}")
 
         watch_paths = [input_path]
@@ -694,6 +684,7 @@ class TerraSketchApp:
             return
 
         from http.server import HTTPServer
+
         from terrasketch.web.server import TerraSketchHandler
 
         try:
@@ -771,7 +762,7 @@ class TerraSketchApp:
                 base_url=base_url,
             )
             self._log_message(f"[SUCCESS] TFC構成図を保存しました: {result}")
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
             self._log_message(f"[ERROR] {e}")
         finally:
             self.root.after(0, lambda: self._tfc_btn.configure(state=tk.NORMAL))

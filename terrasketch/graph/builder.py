@@ -10,7 +10,6 @@ import networkx as nx
 
 from terrasketch.parser.state_parser import Resource
 
-
 # (リソースタイプ, 属性名) -> 参照先リソースタイプ のマッピング。
 # 属性値は参照先リソースのIDであることを想定。
 _AWS_RELATIONSHIP_RULES: list[tuple[str, str, str]] = [

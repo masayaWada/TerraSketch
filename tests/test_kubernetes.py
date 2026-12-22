@@ -12,7 +12,6 @@ from terrasketch.graph.builder import build_graph
 from terrasketch.mapping.resource_map import get_drawio_style, get_provider_from_type
 from terrasketch.parser.state_parser import Resource
 
-
 # --- ヘルパー ---
 
 

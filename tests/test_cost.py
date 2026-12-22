@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import networkx as nx
@@ -15,7 +14,6 @@ from terrasketch.cost.annotator import (
     parse_infracost,
 )
 from terrasketch.parser.state_parser import Resource
-
 
 # --- CostInfo テスト ---
 

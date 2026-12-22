@@ -1,10 +1,8 @@
 """レイアウトエンジンのテスト。"""
 
 import networkx as nx
-import pytest
 
 from terrasketch.layout.engine import calculate_layout
-from terrasketch.parser.state_parser import Resource
 
 
 def test_empty_graph():
@@ -112,7 +110,7 @@ def test_disconnected_mixed_dag_and_cycle():
     assert len(positions) == 5
 
     # 全ノードの座標が正
-    for _, (x, y) in positions.items():
+    for (x, y) in positions.values():
         assert x >= 0
         assert y >= 0
 
@@ -150,7 +148,7 @@ def test_force_layout():
     positions = calculate_layout(graph, layout_type="force")
     assert len(positions) == 3
     # 全座標が非負
-    for _, (x, y) in positions.items():
+    for (x, y) in positions.values():
         assert x >= 0
         assert y >= 0
 

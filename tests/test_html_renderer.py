@@ -6,12 +6,10 @@ import json
 from pathlib import Path
 
 import networkx as nx
-import pytest
 
 from terrasketch.graph.builder import build_graph
 from terrasketch.parser.state_parser import Resource
 from terrasketch.renderer.html_renderer import HtmlRenderer
-
 
 # --- ヘルパー ---
 

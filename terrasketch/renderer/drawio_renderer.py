@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import ClassVar
 
 import networkx as nx
 
@@ -67,7 +68,7 @@ class DrawioRenderer:
         return cell
 
     # エッジスタイル定義: 包含関係と参照関係で視覚的に区別
-    _EDGE_STYLES = {
+    _EDGE_STYLES: ClassVar[dict] = {
         "contains": (
             "edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;"
             "jettySize=auto;html=1;strokeColor=#2e7d32;strokeWidth=2;"
@@ -164,7 +165,7 @@ class DrawioRenderer:
         return (0.0, 0.0)
 
     # diffモード用のスタイルオーバーライド
-    _DIFF_STYLE_OVERRIDES = {
+    _DIFF_STYLE_OVERRIDES: ClassVar[dict] = {
         "added": "fillColor=#c8e6c9;strokeColor=#2e7d32;strokeWidth=3;",
         "removed": "fillColor=#ffcdd2;strokeColor=#c62828;strokeWidth=3;dashed=1;",
         "modified": "fillColor=#fff9c4;strokeColor=#f57f17;strokeWidth=3;",

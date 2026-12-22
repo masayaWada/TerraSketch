@@ -33,7 +33,7 @@ def calculate_layout(
         return {}
 
     if len(graph.nodes) == 1:
-        node = list(graph.nodes)[0]
+        node = next(iter(graph.nodes))
         return {node: (100.0, 100.0)}
 
     # 明示的にgridまたはforceが指定された場合
@@ -82,7 +82,7 @@ def _layout_disconnected(
         subgraph = graph.subgraph(comp_nodes).copy()
 
         if len(subgraph.nodes) == 1:
-            node = list(subgraph.nodes)[0]
+            node = next(iter(subgraph.nodes))
             sub_pos = {node: (0.0, 100.0)}
         elif nx.is_directed_acyclic_graph(subgraph):
             sub_pos = _hierarchical_layout(subgraph, scale_x, scale_y)

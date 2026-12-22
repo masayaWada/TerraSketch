@@ -91,7 +91,6 @@ class HtmlRenderer:
             "aws_vpc", "azurerm_virtual_network", "google_compute_network",
             "kubernetes_namespace", "kubernetes_namespace_v1",
         }
-        subnet_types = {"aws_subnet", "azurerm_subnet", "google_compute_subnetwork"}
 
         # VPC/Namespaceコンテナ
         vpc_children: dict[str, list[str]] = {}

@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
-
 import networkx as nx
 
 from terrasketch.parser.state_parser import Resource

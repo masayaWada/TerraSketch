@@ -106,7 +106,7 @@ class FileWatcher:
                     logger.info("debounce完了 — 構成図を再生成します...")
                     try:
                         self._callback()
-                    except Exception as e:
+                    except Exception as e:  # noqa: BLE001 — 画面・サーバー・監視を止めずに、利用者へエラーを伝えるため
                         logger.error("再生成中にエラー: %s", e)
                     last_change_time = None
 

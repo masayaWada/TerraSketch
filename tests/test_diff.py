@@ -3,8 +3,6 @@
 import json
 from pathlib import Path
 
-import pytest
-
 from terrasketch.diff.comparator import (
     DiffStatus,
     _diff_attributes,
@@ -36,7 +34,7 @@ def test_diff_added_resource(tmp_path):
         {"type": "aws_vpc", "name": "main", "values": {"id": "vpc-1"}, "provider_name": "aws"},
         {"type": "aws_subnet", "name": "pub", "values": {"id": "sub-1"}, "provider_name": "aws"},
     ])
-    resources, diff_status, _ = compare_states(str(before), str(after))
+    _resources, diff_status, _ = compare_states(str(before), str(after))
     assert diff_status["aws_subnet.pub"] == DiffStatus.ADDED
     assert diff_status["aws_vpc.main"] == DiffStatus.UNCHANGED
 
@@ -50,7 +48,7 @@ def test_diff_removed_resource(tmp_path):
     after = _write_state(tmp_path, "after.json", [
         {"type": "aws_vpc", "name": "main", "values": {"id": "vpc-1"}, "provider_name": "aws"},
     ])
-    resources, diff_status, _ = compare_states(str(before), str(after))
+    _resources, diff_status, _ = compare_states(str(before), str(after))
     assert diff_status["aws_subnet.pub"] == DiffStatus.REMOVED
 
 
@@ -62,7 +60,7 @@ def test_diff_modified_resource(tmp_path):
     after = _write_state(tmp_path, "after.json", [
         {"type": "aws_instance", "name": "web", "values": {"id": "i-1", "instance_type": "t3.large"}, "provider_name": "aws"},
     ])
-    resources, diff_status, changed_attrs = compare_states(str(before), str(after))
+    _resources, diff_status, changed_attrs = compare_states(str(before), str(after))
     assert diff_status["aws_instance.web"] == DiffStatus.MODIFIED
     assert "instance_type" in changed_attrs["aws_instance.web"]
 

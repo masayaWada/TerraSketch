@@ -2,15 +2,9 @@
 
 from __future__ import annotations
 
-import json
-import threading
-import time
-from http.client import HTTPConnection
 from pathlib import Path
 
-import pytest
-
-from terrasketch.web.server import TerraSketchHandler, _parse_multipart, start_server
+from terrasketch.web.server import _parse_multipart
 
 
 def test_parse_multipart_basic():
@@ -53,7 +47,7 @@ def test_parse_multipart_no_file():
         b"------boundary--\r\n"
     )
 
-    fields, file_data, file_name = _parse_multipart(body, boundary)
+    fields, file_data, _file_name = _parse_multipart(body, boundary)
     assert fields["provider"] == "azure"
     assert file_data is None
 

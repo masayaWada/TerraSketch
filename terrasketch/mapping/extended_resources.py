@@ -7,7 +7,6 @@ from __future__ import annotations
 
 from terrasketch.mapping.resource_map import DrawioStyle
 
-
 EXTENDED_AWS_MAPPING: dict[str, DrawioStyle] = {
     # コンピューティング
     "aws_lambda_function": DrawioStyle(

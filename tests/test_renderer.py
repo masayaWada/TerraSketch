@@ -1,10 +1,8 @@
 """レンダラーのテスト。"""
 
 import xml.etree.ElementTree as ET
-from pathlib import Path
 
 import networkx as nx
-import pytest
 
 from terrasketch.parser.state_parser import Resource
 from terrasketch.renderer.drawio_renderer import DrawioRenderer
@@ -145,7 +143,7 @@ def test_mermaid_edge_types(tmp_path):
     renderer = MermaidRenderer()
     result = renderer.render(graph, positions, tmp_path / "edge_types.md")
     content = result.read_text(encoding="utf-8")
-    assert "-.->", content
+    assert "-.->" in content
 
 
 # --- PlantUMLレンダラーのテスト ---
